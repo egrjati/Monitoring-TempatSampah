@@ -20,6 +20,7 @@
     <title>TrashTalk</title>
 
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/pushManager.js"></script>
     <script src="js/overLevel.js"></script>
     <script src="js/mapAll.js"></script>
     <script src="js/waktuNav.js"></script>
@@ -323,5 +324,23 @@
     <script src="js/boxDiagram.js"></script>
     <script src="js/dwonloadPdf.js"></script>
     <script src="js/notifikasiLevel.js"></script>
+
+    <!-- Initialize Service Worker -->
+    <script>
+      // Initialize Push Notification Manager
+      window.addEventListener("load", async () => {
+        const pushManager = new PushNotificationManager();
+        const initialized = await pushManager.init();
+
+        if (initialized) {
+          console.log("✅ Push Notification System Ready");
+
+          // Simpan instance untuk debug
+          window.pushManager = pushManager;
+        } else {
+          console.warn("⚠️ Push Notification tidak dapat diaktifkan");
+        }
+      });
+    </script>
   </body>
 </html>
